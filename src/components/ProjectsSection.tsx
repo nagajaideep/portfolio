@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SectionNum, useProfile, type Profile } from "@/lib/profile";
+import { SectionNum, curate, useProfile, type Profile } from "@/lib/profile";
 import { ChevronDown, ChevronUp, ExternalLink, Github } from "lucide-react";
 import { useState } from "react";
 
@@ -21,6 +21,7 @@ const projects = [
     description: "Infrastructure change-management tool where an LLM agent uses 5 read-only tools to draft risk ratings and rollout plans, behind a deterministic guardrail, prompt-injection defences and mandatory human approval with an append-only audit log.",
     tech: ["Java", "Spring Boot", "React", "PostgreSQL", "LLM Agents"],
     impact: "30-case evaluation set, rule-based fallback when the LLM fails, 68 automated tests",
+    researchImpact: "30-case labelled eval incl. prompt-injection cases, scoring raw LLM vs guardrailed vs rule-based reviewers",
     status: "Live" as ProjectStatus,
     demoLink: "https://opspilot-3vu3.onrender.com",
     githubLink: "https://github.com/nagajaideep/opspilot",
@@ -31,6 +32,7 @@ const projects = [
     description: "Role-aware, evidence-backed multi-agent knowledge layer on real Indian public-procurement data. Questions are answered once, stored as evidence-linked parts and reused; only parts whose sources changed are recomputed. Risky actions go through manager approval to a Playwright browser agent with screenshot replay.",
     tech: ["Python", "FastAPI", "Multi-Agent", "Playwright", "Gemini / Claude"],
     impact: "Repeat answers in ~20ms with 0 tokens; role masking, read-only SQL guard, PDF prompt-injection blocker; team lead of 4",
+    researchImpact: "Evidence-or-abstain answers, hidden-instruction detection in documents, per-agent tool allow-lists; planned eval with Recall@k / MRR and unsafe-query rejection",
     status: "In Progress" as ProjectStatus,
     demoLink: "#",
     githubLink: "https://github.com/nagajaideep/MAKOS-Multi-Agent-Knowledge-Operating-System-",
@@ -168,8 +170,8 @@ const projects = [
 ];
 
 const ORDER: Record<Profile, string[]> = {
-  swe: ["opspilot", "makos", "settlewatch", "auditlens", "shiftcv", "crm", "routeiq", "support", "voice", "foodwaste", "recipe", "kitchen", "milk10k", "gesture", "churn"],
-  research: ["opspilot", "makos", "auditlens", "milk10k", "routeiq", "shiftcv", "settlewatch", "support", "crm", "voice", "foodwaste", "recipe", "kitchen", "gesture", "churn"],
+  swe: ["opspilot", "makos", "settlewatch", "auditlens", "shiftcv", "crm", "routeiq", "support", "voice", "foodwaste", "recipe", "kitchen", "gesture"],
+  research: ["opspilot", "makos", "auditlens", "routeiq"],
 };
 
 const featuredProjectCount = 6;
@@ -178,9 +180,7 @@ const hasLink = (url: string) => url && url !== "#";
 const ProjectsSection = () => {
   const [showAll, setShowAll] = useState(false);
   const { profile } = useProfile();
-  const ordered = ORDER[profile ?? "swe"]
-    .map((id) => projects.find((p) => p.id === id))
-    .filter((p): p is (typeof projects)[number] => Boolean(p));
+  const ordered = curate(projects, (p) => p.id, ORDER[profile ?? "swe"]);
   const visibleProjects = showAll ? ordered : ordered.slice(0, featuredProjectCount);
 
   return (
@@ -193,7 +193,7 @@ const ProjectsSection = () => {
           className="section-heading"
         >
           <span className="text-primary font-mono text-xl mr-2"><SectionNum id="projects" /></span>
-          Projects
+          {profile === "research" ? "Research Code & Applied ML" : "Projects"}
         </motion.h2>
         <div className="section-subheading" />
 
@@ -215,7 +215,10 @@ const ProjectsSection = () => {
 
               <h3 className="font-heading font-bold text-foreground mb-2">{p.title}</h3>
               <p className="text-muted-foreground text-sm flex-1 mb-2">{p.description}</p>
-              <p className="text-primary text-xs font-mono mb-4">Impact: {p.impact}</p>
+              <p className="text-primary text-xs font-mono mb-4">
+                {profile === "research" && "researchImpact" in p ? "Research angle" : "Impact"}:{" "}
+                {profile === "research" && "researchImpact" in p ? p.researchImpact : p.impact}
+              </p>
 
               <div className="flex flex-wrap gap-2 mb-5">
                 {p.tech.map((t) => (
@@ -251,6 +254,7 @@ const ProjectsSection = () => {
           ))}
         </div>
 
+        {ordered.length > featuredProjectCount && (
         <div className="flex justify-center mt-10">
           <button
             type="button"
@@ -261,6 +265,7 @@ const ProjectsSection = () => {
             {showAll ? "Show fewer projects" : `Show ${ordered.length - featuredProjectCount} more projects`}
           </button>
         </div>
+        )}
       </div>
     </section>
   );

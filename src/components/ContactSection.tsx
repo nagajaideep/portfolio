@@ -62,7 +62,7 @@ const ContactSection = () => {
           viewport={{ once: true }}
           className="font-heading font-bold text-4xl md:text-5xl text-foreground mb-4"
         >
-          Let's Build Something Impactful
+          {profile === "research" ? "Let's Collaborate on Research" : "Let's Build Something Impactful"}
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -70,7 +70,9 @@ const ContactSection = () => {
           viewport={{ once: true }}
           className="text-muted-foreground mb-10"
         >
-          I'm always open to collaborating on innovative projects, research opportunities, or just a friendly conversation about AI & technology.
+          {profile === "research"
+            ? "I'm open to research collaborations, research assistantships and conversations about LLM evaluation, AI safety and multi-agent systems."
+            : "I'm open to software engineering and AI engineering internships (Jan – Jul 2027), and happy to talk about backend systems and LLM agents."}
         </motion.p>
 
         <motion.form

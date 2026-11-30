@@ -13,8 +13,8 @@ const STORAGE_KEY = "nj-profile";
 
 /** Section order for each profile. Ids match the section components below. */
 export const SECTION_ORDER: Record<Profile, string[]> = {
-  research: ["education", "research", "experience", "skills", "opensource", "projects", "achievements", "certifications", "contact"],
-  swe: ["experience", "projects", "saas", "skills", "opensource", "dsa", "education", "achievements", "research", "certifications", "contact"],
+  research: ["research", "experience", "education", "skills", "projects", "achievements", "certifications", "contact"],
+  swe: ["experience", "projects", "saas", "skills", "opensource", "dsa", "education", "achievements", "certifications", "contact"],
 };
 
 export const RESUME: Record<Profile, string> = {
@@ -91,3 +91,8 @@ export const SectionNum = ({ id }: { id: string }) => {
   const { num } = useProfile();
   return <>{num(id)}</>;
 };
+
+/** Pick and order items for a profile: only the listed keys are shown, in that order. */
+export function curate<T>(items: T[], key: (item: T) => string, keys: string[]): T[] {
+  return keys.map((k) => items.find((item) => key(item) === k)).filter((item): item is T => item !== undefined);
+}

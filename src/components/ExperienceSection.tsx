@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SectionNum, useProfile, type Profile } from "@/lib/profile";
+import { SectionNum, curate, useProfile, type Profile } from "@/lib/profile";
 import { Briefcase, FlaskConical, Code2, ExternalLink } from "lucide-react";
 
 const experiences = [
@@ -90,15 +90,13 @@ const experiences = [
 ];
 
 const ORDER: Record<Profile, string[]> = {
-  research: ["fellow", "iitr", "anshap", "osl", "viswam", "dataumbrella"],
-  swe: ["anshap", "osl", "dataumbrella", "fellow", "viswam", "iitr"],
+  research: ["fellow", "iitr", "viswam"],
+  swe: ["anshap", "osl", "dataumbrella", "viswam"],
 };
 
 const ExperienceSection = () => {
   const { profile } = useProfile();
-  const ordered = ORDER[profile ?? "research"]
-    .map((id) => experiences.find((e) => e.id === id))
-    .filter((e): e is (typeof experiences)[number] => Boolean(e));
+  const ordered = curate(experiences, (e) => e.id, ORDER[profile ?? "research"]);
 
   return (
   <section id="experience" className="py-24 px-6">
@@ -110,7 +108,7 @@ const ExperienceSection = () => {
         className="section-heading"
       >
         <span className="text-primary font-mono text-xl mr-2"><SectionNum id="experience" /></span>
-        Experience
+        {profile === "research" ? "Research Experience" : "Experience"}
       </motion.h2>
       <div className="section-subheading" />
 

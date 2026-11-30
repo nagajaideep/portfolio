@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SectionNum, useProfile, type Profile } from "@/lib/profile";
+import { SectionNum, curate, useProfile, type Profile } from "@/lib/profile";
 
 const skillCategories = [
   {
@@ -39,21 +39,23 @@ const skillCategories = [
     skills: ["LLM API Integration", "Tool Calling & Agentic Workflows", "RAG", "Guardrails", "Google Gemini 2.5", "TensorFlow", "PyTorch", "Scikit-learn", "Hugging Face", "LangChain", "LlamaIndex"],
   },
   {
+    title: "Research Tooling",
+    skills: ["Python", "Resumable & Cached Experiment Pipelines", "Multi-Seed Runs", "Held-out Splits", "Grad-CAM / SHAP", "Google Earth Engine", "Jupyter", "LaTeX"],
+  },
+  {
     title: "Libraries",
     skills: ["pandas", "NumPy", "OpenCV", "Matplotlib", "SciPy"],
   },
 ];
 
 const ORDER: Record<Profile, string[]> = {
-  research: ["AI Safety & Evaluation", "GenAI & ML", "Languages", "Libraries", "Backend & APIs", "Databases", "Cloud", "Testing & Delivery", "Security & Reliability", "Frontend"],
-  swe: ["Languages", "Backend & APIs", "Frontend", "Databases", "Security & Reliability", "Testing & Delivery", "Cloud", "GenAI & ML", "AI Safety & Evaluation", "Libraries"],
+  research: ["AI Safety & Evaluation", "GenAI & ML", "Research Tooling", "Libraries"],
+  swe: ["Languages", "Backend & APIs", "Frontend", "Databases", "Security & Reliability", "Testing & Delivery", "Cloud", "GenAI & ML"],
 };
 
 const SkillsSection = () => {
   const { profile } = useProfile();
-  const ordered = ORDER[profile ?? "research"]
-    .map((t) => skillCategories.find((c) => c.title === t))
-    .filter((c): c is (typeof skillCategories)[number] => Boolean(c));
+  const ordered = curate(skillCategories, (c) => c.title, ORDER[profile ?? "research"]);
 
   return (
   <section id="skills" className="py-24 px-6">

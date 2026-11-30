@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SectionNum } from "@/lib/profile";
+import { SectionNum, curate, useProfile, type Profile } from "@/lib/profile";
 import { Award, ExternalLink } from "lucide-react";
 
 const certifications = [
@@ -42,7 +42,16 @@ const certifications = [
   },
 ];
 
-const CertificationsSection = () => (
+const ORDER: Record<Profile, string[]> = {
+  research: ["Machine Learning Specialization", "Google Cloud Agentic AI Day"],
+  swe: ["Software Engineering Simulation", "Postman API Fundamentals", "Microsoft Future Ready", "AWSome Days", "Google Cloud Agentic AI Day", "Machine Learning Specialization"],
+};
+
+const CertificationsSection = () => {
+  const { profile } = useProfile();
+  const items = curate(certifications, (c) => c.title, ORDER[profile ?? "research"]);
+
+  return (
   <section id="certifications" className="py-24 px-6">
     <div className="max-w-5xl mx-auto">
       <motion.h2
@@ -57,7 +66,7 @@ const CertificationsSection = () => (
       <div className="section-subheading" />
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {certifications.map((cert, i) => (
+        {items.map((cert, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 20 }}
@@ -86,6 +95,7 @@ const CertificationsSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default CertificationsSection;

@@ -34,7 +34,7 @@ const DSASection = () => (
             <Code2 size={24} />
           </div>
           <div>
-            <h3 className="font-heading font-bold text-foreground text-xl">300+ Problems Solved</h3>
+            <h3 className="font-heading font-bold text-foreground text-xl">350+ Problems Solved</h3>
             <p className="text-muted-foreground text-sm">Across LeetCode, GeeksforGeeks, and CodeChef</p>
           </div>
         </div>

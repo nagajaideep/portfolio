@@ -1,22 +1,31 @@
 import { motion } from "framer-motion";
-import { SectionNum } from "@/lib/profile";
+import { SectionNum, curate, useProfile, type Profile } from "@/lib/profile";
 import { Trophy, Award, Medal, Code } from "lucide-react";
 
-const achievements = [
-  { icon: Medal, text: "First-author paper published in IEEE Xplore - Biological Age Estimation from Chest Radiographs (ICSCST 2026)" },
-  { icon: Medal, text: "Co-author, BrainRiskNet - accepted at ISED 2026 (NIT Warangal)" },
-  { icon: Trophy, text: "Amazon ML Challenge 2026 - Rank 948, 0.981 macro F0.5 on entity resolution over 9-12M record pairs" },
-  { icon: Trophy, text: "ISIC MILK10k Benchmark - Team Alpha ranked 55th of 165" },
-  { icon: Award, text: "Silver Medal for academic excellence in 2nd year B.Tech with 9.38 CGPA" },
-  { icon: Code, text: "Vice Chair, ACM Student Chapter, MGIT" },
-  { icon: Trophy, text: "NASA Space Settlement Contest Winner" },
-  { icon: Award, text: "1st Place - State-Level Project Expo" },
-  { icon: Medal, text: "Smart India Hackathon Finalist" },
-  { icon: Medal, text: "3rd Place - Gesture AI Hackathon" },
-  { icon: Code, text: "Solved 350+ DSA Problems" },
+const achievements: { id: string; icon: typeof Trophy; text: string }[] = [
+  { id: "ieee", icon: Medal, text: "First-author paper published in IEEE Xplore - Biological Age Estimation from Chest Radiographs (ICSCST 2026)" },
+  { id: "brainrisk", icon: Medal, text: "Co-author, BrainRiskNet - accepted at ISED 2026 (NIT Warangal)" },
+  { id: "amazon", icon: Trophy, text: "Amazon ML Challenge 2026 - Rank 948, 0.981 macro F0.5 on entity resolution over 9-12M record pairs" },
+  { id: "isic", icon: Trophy, text: "ISIC MILK10k Benchmark - Team Alpha ranked 55th of 165" },
+  { id: "silver", icon: Award, text: "Silver Medal for academic excellence in 2nd year B.Tech with 9.38 CGPA" },
+  { id: "acm", icon: Code, text: "Vice Chair, ACM Student Chapter, MGIT" },
+  { id: "nasa", icon: Trophy, text: "NASA Space Settlement Contest Winner" },
+  { id: "expo", icon: Award, text: "1st Place - State-Level Project Expo" },
+  { id: "sih", icon: Medal, text: "Smart India Hackathon Finalist" },
+  { id: "gesture", icon: Medal, text: "3rd Place - Gesture AI Hackathon" },
+  { id: "dsa", icon: Code, text: "Solved 350+ DSA problems; CodeChef 2★, rank 1,290 of 12,500+ (Starters 238)" },
 ];
 
-const AchievementsSection = () => (
+const ORDER: Record<Profile, string[]> = {
+  research: ["ieee", "brainrisk", "isic", "amazon", "silver", "nasa", "expo", "acm"],
+  swe: ["amazon", "dsa", "expo", "sih", "gesture", "ieee", "silver", "acm", "nasa"],
+};
+
+const AchievementsSection = () => {
+  const { profile } = useProfile();
+  const items = curate(achievements, (a) => a.id, ORDER[profile ?? "research"]);
+
+  return (
   <section id="achievements" className="py-24 px-6">
     <div className="max-w-4xl mx-auto">
       <motion.h2
@@ -31,7 +40,7 @@ const AchievementsSection = () => (
       <div className="section-subheading" />
 
       <div className="space-y-3">
-        {achievements.map((a, i) => (
+        {items.map((a, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, x: -18 }}
@@ -52,6 +61,7 @@ const AchievementsSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default AchievementsSection;

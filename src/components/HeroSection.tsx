@@ -20,7 +20,7 @@ const content = {
     ],
     blurb:
       "I build evaluations that test whether LLM behaviour, and the fixes applied to it, actually hold up: reasoning under perturbation, LLM agents that must re-adapt when conditions change, and repairing models after bad training data.",
-    cta: { href: "#research", label: "View Research" },
+    cta: { href: "#research", label: "View Publications" },
   },
   swe: {
     roles: [
@@ -169,10 +169,16 @@ const HeroSection = () => {
         </motion.div>
 
         {/* Activity Maps */}
-        <div className="grid lg:grid-cols-2 gap-6 mt-12 items-stretch">
-          <GitHubActivity />
-          <LeetCodeActivity />
-        </div>
+        {profile === "research" ? (
+          <div className="mt-12">
+            <GitHubActivity />
+          </div>
+        ) : (
+          <div className="grid lg:grid-cols-2 gap-6 mt-12 items-stretch">
+            <GitHubActivity />
+            <LeetCodeActivity />
+          </div>
+        )}
       </div>
     </section>
   );

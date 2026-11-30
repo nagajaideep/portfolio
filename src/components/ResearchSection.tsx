@@ -15,6 +15,27 @@ const statusColors: Record<ResearchStatus, string> = {
 
 const papers = [
   {
+    title: "BioAge-Net",
+    organization: "IEEE Xplore (ICSCST 2026) - First Author",
+    description: "Biological age estimation from chest radiographs with ResNet-50, age-gap risk stratification and Grad-CAM explainability. MAE of 4.91 years on the held-out NIH ChestX-Ray14 test set.",
+    status: "Published" as ResearchStatus,
+    link: "#",
+  },
+  {
+    title: "BrainRiskNet",
+    organization: "ISED 2026 (NIT Warangal) - Co-author",
+    description: "Dual-head CNN-ConvLSTM for brain tumor MRI classification with uncertainty-aware severity assessment.",
+    status: "Accepted" as ResearchStatus,
+    link: "#",
+  },
+  {
+    title: "Urban Cooling Islands Research",
+    organization: "IIT Roorkee",
+    description: "ML + satellite data for urban heat analysis and identification of high-risk zones. Submitted to the Journal of Water and Climate Change (IWA Publishing).",
+    status: "Under Peer Review" as ResearchStatus,
+    link: "#",
+  },
+  {
     title: "Perturbation Fingerprints: Is LLM Inconsistency One Failure or Two?",
     organization: "Undergraduate Research Fellowship, MGIT",
     description: "A fresh 900-item logic benchmark with 5 perturbation axes and a mitigation x axis transfer matrix. Surface noise and belief conflict fail differently, and fixes overfit to the axis they were designed for, so a model can look robust on one test while the underlying problem is untouched.",
@@ -36,37 +57,9 @@ const papers = [
     link: "#",
   },
   {
-    title: "BioAge-Net",
-    organization: "IEEE Xplore (ICSCST 2026) - First Author",
-    description: "Biological age estimation from chest radiographs with ResNet-50, age-gap risk stratification and Grad-CAM explainability. MAE of 4.91 years on the held-out NIH ChestX-Ray14 test set.",
-    status: "Published" as ResearchStatus,
-    link: "#",
-  },
-  {
-    title: "BrainRiskNet",
-    organization: "ISED 2026 (NIT Warangal) - Co-author",
-    description: "Dual-head CNN-ConvLSTM for brain tumor MRI classification with uncertainty-aware severity assessment.",
-    status: "Accepted" as ResearchStatus,
-    link: "#",
-  },
-  {
     title: "Skin Lesion Classification",
     organization: "Independent Research",
     description: "Multimodal skin cancer detection system combining dermoscopic images with clinical metadata using attention fusion, with Grad-CAM to check what the model attends to. Team Alpha ranked 55th of 165 in the ISIC MILK10k Benchmark.",
-    status: "Completed" as ResearchStatus,
-    link: "#",
-  },
-  {
-    title: "Urban Cooling Islands Research",
-    organization: "IIT Roorkee",
-    description: "ML + satellite data for urban heat analysis and identification of high-risk zones. Submitted to the Journal of Water and Climate Change (IWA Publishing).",
-    status: "Under Peer Review" as ResearchStatus,
-    link: "#",
-  },
-  {
-    title: "Amazon ML Challenge 2025",
-    organization: "Independent Research",
-    description: "Built machine learning model to predict product prices using product images and text descriptions. Improved SMAPE from 57% to 52% through iterative approach.",
     status: "Completed" as ResearchStatus,
     link: "#",
   },
@@ -82,9 +75,11 @@ const ResearchSection = () => (
         className="section-heading"
       >
         <span className="text-primary font-mono text-xl mr-2"><SectionNum id="research" /></span>
-        Research
+        Research &amp; Publications
       </motion.h2>
-      <div className="section-subheading" />
+      <p className="section-subheading">
+        1 first-author IEEE publication · 1 accepted paper · 1 under journal review · 3 ongoing studies on LLM evaluation and repair
+      </p>
 
       <div className="space-y-6">
         {papers.map((p, i) => (
@@ -108,15 +103,17 @@ const ResearchSection = () => (
               </div>
               <p className="text-primary text-xs font-mono mb-2">{p.organization}</p>
               <p className="text-muted-foreground text-sm mb-4">{p.description}</p>
-              <a
-                href={p.link}
-                className="outline-button text-xs py-1.5 px-3 w-fit"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <ExternalLink size={14} />
-                View Paper
-              </a>
+              {p.link !== "#" && (
+                <a
+                  href={p.link}
+                  className="outline-button text-xs py-1.5 px-3 w-fit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink size={14} />
+                  View Work
+                </a>
+              )}
             </div>
           </motion.div>
         ))}

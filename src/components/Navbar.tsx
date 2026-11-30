@@ -5,9 +5,9 @@ import { RESUME, useProfile, type Profile } from "@/lib/profile";
 
 const LINKS: Record<Profile, { label: string; href: string }[]> = {
   research: [
-    { label: "About", href: "#about" },
-    { label: "Research", href: "#research" },
+    { label: "Publications", href: "#research" },
     { label: "Experience", href: "#experience" },
+    { label: "Education", href: "#about" },
     { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },

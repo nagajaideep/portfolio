@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SectionNum } from "@/lib/profile";
+import { SectionNum, useProfile } from "@/lib/profile";
 
 const education = [
   {
@@ -7,18 +7,24 @@ const education = [
     school: "Mahatma Gandhi Institute of Technology",
     period: "2023 - 2027",
     grade: "CGPA: 9.24 / 10 | Silver Medal for academic excellence",
-    details: "Undergraduate Research Fellow (LLM Evaluation & Multi-Agent Systems) | Relevant coursework: Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, Computer Networks",
+    details: {
+      research: "Undergraduate Research Fellow at MGIT: LLM Evaluation & Multi-Agent Systems",
+      swe: "Relevant coursework: Data Structures & Algorithms, Object-Oriented Design, Database Management Systems, Operating Systems, Computer Networks",
+    },
   },
   {
     degree: "Intermediate (TSBIE)",
     school: "Narayana Junior College",
     period: "2021 - 2023",
     grade: "Percentage: 90.1%",
-    details: "MPC stream | Class XII equivalent",
+    details: { research: "MPC stream | Class XII equivalent", swe: "MPC stream | Class XII equivalent" },
   },
 ];
 
-const EducationSection = () => (
+const EducationSection = () => {
+  const { profile } = useProfile();
+
+  return (
   <section id="about" className="py-24 px-6">
     <div className="max-w-4xl mx-auto">
       <motion.h2
@@ -48,12 +54,13 @@ const EducationSection = () => (
             </div>
             <p className="text-muted-foreground text-sm">{ed.school}</p>
             <p className="text-primary text-sm font-semibold mt-4">{ed.grade}</p>
-            <p className="text-muted-foreground text-xs mt-2">{ed.details}</p>
+            <p className="text-muted-foreground text-xs mt-2">{ed.details[profile ?? "research"]}</p>
           </motion.div>
         ))}
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default EducationSection;
