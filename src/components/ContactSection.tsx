@@ -1,8 +1,10 @@
+import { RESUME, useProfile } from "@/lib/profile";
 import { motion } from "framer-motion";
 import { Mail, Phone, Github, Linkedin, ExternalLink } from "lucide-react";
 import { useState } from "react";
 
 const ContactSection = () => {
+  const { profile } = useProfile();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -149,7 +151,7 @@ const ContactSection = () => {
           </a>
         </div>
 
-        <a href="/resume.pdf" className="outline-button">
+        <a href={RESUME[profile ?? "research"]} className="outline-button">
           Download Resume
         </a>
       </div>

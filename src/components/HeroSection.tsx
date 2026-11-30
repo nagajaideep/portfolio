@@ -3,14 +3,42 @@ import { useEffect, useState } from "react";
 import { Github, Linkedin, Code } from "lucide-react";
 import GitHubActivity from "./GitHubActivity";
 import LeetCodeActivity from "./LeetCodeActivity";
+import { useProfile, type Profile } from "@/lib/profile";
 
-const roles = [
-  "AI Safety & LLM Evaluation Researcher",
-  "Undergraduate Research Fellow",
-  "AI/ML Engineer",
-  "Software Engineer",
-  "Open to Research Collaborations",
-];
+const content = {
+  research: {
+    roles: [
+      "AI Safety & LLM Evaluation Researcher",
+      "Undergraduate Research Fellow",
+      "AI/ML Engineer",
+      "Open to Research Collaborations",
+    ],
+    badges: [
+      { dot: "bg-primary", text: "Research Fellow: LLM Evaluation & Multi-Agent Systems" },
+      { dot: "bg-green-500", text: "Open to Research Collaborations" },
+      { dot: "bg-yellow-400", text: "First-Author Paper in IEEE Xplore" },
+    ],
+    blurb:
+      "I build evaluations that test whether LLM behaviour, and the fixes applied to it, actually hold up: reasoning under perturbation, LLM agents that must re-adapt when conditions change, and repairing models after bad training data.",
+    cta: { href: "#research", label: "View Research" },
+  },
+  swe: {
+    roles: [
+      "Full-Stack Software Engineer",
+      "Backend Engineer (Java / Spring Boot)",
+      "AI Engineer: Guarded LLM Agents",
+      "Open to SWE Internships",
+    ],
+    badges: [
+      { dot: "bg-primary", text: "Shipped to 3,000+ users at Anshap" },
+      { dot: "bg-green-500", text: "Open to SWE / AI Internships, Jan – Jul 2027" },
+      { dot: "bg-yellow-400", text: "OpsPilot: LLM agent, live" },
+    ],
+    blurb:
+      "I build full-stack products end to end, from data model and REST APIs to React UI, and put LLM agents into them safely: tool calling with guardrails, human approval, tests and monitoring.",
+    cta: { href: "#projects", label: "View Projects" },
+  },
+} satisfies Record<Profile, unknown>;
 
 const socialLinks = [
   { icon: Linkedin, href: "https://www.linkedin.com/in/nagajaideepchowdary/", label: "LinkedIn" },
@@ -19,6 +47,9 @@ const socialLinks = [
 ];
 
 const HeroSection = () => {
+  const { profile } = useProfile();
+  const view = content[profile ?? "research"];
+  const roles = view.roles;
   const [roleIndex, setRoleIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -41,7 +72,7 @@ const HeroSection = () => {
       setCharIndex((prev) => prev + (deleting ? -1 : 1));
     }, speed);
     return () => clearTimeout(timer);
-  }, [charIndex, deleting, roleIndex]);
+  }, [charIndex, deleting, roleIndex, roles]);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 py-24">
@@ -53,18 +84,15 @@ const HeroSection = () => {
           transition={{ delay: 0.1 }}
           className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-8"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono text-primary backdrop-blur-md">
-            <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
-            Research Fellow: LLM Evaluation & Multi-Agent Systems
-          </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono text-primary backdrop-blur-md">
-            <span className="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
-            Open to Research Collaborations
-          </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono text-primary backdrop-blur-md">
-            <span className="flex h-2 w-2 rounded-full bg-yellow-400 animate-pulse"></span>
-            First-Author Paper in IEEE Xplore
-          </div>
+          {view.badges.map((b) => (
+            <div
+              key={b.text}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono text-primary backdrop-blur-md"
+            >
+              <span className={`flex h-2 w-2 rounded-full ${b.dot} animate-pulse`}></span>
+              {b.text}
+            </div>
+          ))}
         </motion.div>
 
         <motion.p
@@ -101,7 +129,7 @@ const HeroSection = () => {
           transition={{ delay: 0.5 }}
           className="text-muted-foreground max-w-xl text-lg leading-relaxed mb-8"
         >
-          I build evaluations that test whether LLM behaviour, and the fixes applied to it, actually hold up: reasoning under perturbation, LLM agents that must re-adapt when conditions change, and repairing models after bad training data.
+          {view.blurb}
         </motion.p>
 
         {/* Social Links */}
@@ -132,8 +160,8 @@ const HeroSection = () => {
           transition={{ delay: 0.6 }}
           className="flex flex-wrap gap-4"
         >
-          <a href="#research" className="teal-button">
-            View Research
+          <a href={view.cta.href} className="teal-button">
+            {view.cta.label}
           </a>
           <a href="#contact" className="outline-button">
             Contact Me

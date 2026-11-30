@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { SectionNum } from "@/lib/profile";
 
 const education = [
   {
@@ -26,7 +27,7 @@ const EducationSection = () => (
         viewport={{ once: true }}
         className="section-heading"
       >
-        <span className="text-primary font-mono text-xl mr-2">01.</span>
+        <span className="text-primary font-mono text-xl mr-2"><SectionNum id="education" /></span>
         Education
       </motion.h2>
       <div className="section-subheading" />

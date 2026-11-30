@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { SectionNum, useProfile, type Profile } from "@/lib/profile";
 import { ChevronDown, ChevronUp, ExternalLink, Github } from "lucide-react";
 import { useState } from "react";
 
@@ -15,6 +16,7 @@ const statusColors: Record<ProjectStatus, string> = {
 
 const projects = [
   {
+    id: "opspilot",
     title: "OpsPilot - Guarded LLM Agent",
     description: "Infrastructure change-management tool where an LLM agent uses 5 read-only tools to draft risk ratings and rollout plans, behind a deterministic guardrail, prompt-injection defences and mandatory human approval with an append-only audit log.",
     tech: ["Java", "Spring Boot", "React", "PostgreSQL", "LLM Agents"],
@@ -24,6 +26,47 @@ const projects = [
     githubLink: "https://github.com/nagajaideep/opspilot",
   },
   {
+    id: "makos",
+    title: "MAKOS - Multi-Agent Knowledge Operating System",
+    description: "Role-aware, evidence-backed multi-agent knowledge layer on real Indian public-procurement data. Questions are answered once, stored as evidence-linked parts and reused; only parts whose sources changed are recomputed. Risky actions go through manager approval to a Playwright browser agent with screenshot replay.",
+    tech: ["Python", "FastAPI", "Multi-Agent", "Playwright", "Gemini / Claude"],
+    impact: "Repeat answers in ~20ms with 0 tokens; role masking, read-only SQL guard, PDF prompt-injection blocker; team lead of 4",
+    status: "In Progress" as ProjectStatus,
+    demoLink: "#",
+    githubLink: "https://github.com/nagajaideep/MAKOS-Multi-Agent-Knowledge-Operating-System-",
+  },
+  {
+    id: "settlewatch",
+    title: "SettleWatch - Self-Diagnosing Settlement Tracker",
+    description: "T+1 trade-settlement tracker for a custody bank with Prometheus alerting and a Python SRE bot that turns alerts into diagnosed, ITIL-prioritised Jira tickets.",
+    tech: ["Java 21", "Spring Boot", "PostgreSQL", "Prometheus", "Grafana"],
+    impact: "SQL tuned on 1M trades: 48-220x faster queries; blotter 523ms to 1.2ms under 16 concurrent clients",
+    status: "Completed" as ProjectStatus,
+    demoLink: "#",
+    githubLink: "https://github.com/nagajaideep/settlewatch",
+  },
+  {
+    id: "auditlens",
+    title: "AuditLens - ML Audit Risk Platform",
+    description: "Scores every financial transaction for audit risk, explains each flag with SHAP, segments vendors and answers audit-policy questions with citations (RAG).",
+    tech: ["XGBoost", "SHAP", "RAG", "MLflow", "FastAPI", "Azure"],
+    impact: "6.36M transactions; 0.995 ROC-AUC label-free anomaly detection; 92% on a cited policy-QA test set",
+    status: "Completed" as ProjectStatus,
+    demoLink: "#",
+    githubLink: "https://github.com/nagajaideep/auditlens",
+  },
+  {
+    id: "crm",
+    title: "Pipeline AI - CRM Integration Service",
+    description: "HubSpot OAuth 2.0 flow with CSRF-safe state validation in Redis; contacts, companies and deals normalised into a shared data model behind a React UI that fails gracefully.",
+    tech: ["Python", "FastAPI", "React", "Redis", "OAuth 2.0"],
+    impact: "Secure third-party integration with a unified data model",
+    status: "Completed" as ProjectStatus,
+    demoLink: "#",
+    githubLink: "https://github.com/nagajaideep/Unified_CRM_Integration_Hub",
+  },
+  {
+    id: "shiftcv",
     title: "ShiftCV",
     description: "AI resume transformer that reads uploaded PDF resumes and converts them into clean LaTeX templates with a live split-pane editor.",
     tech: ["React", "FastAPI", "PostgreSQL", "Gemini 2.5"],
@@ -33,6 +76,7 @@ const projects = [
     githubLink: "https://github.com/nagajaideep/ResumeX",
   },
   {
+    id: "foodwaste",
     title: "Food Wastage Management System",
     description: "Database-driven system tracking surplus food from restaurants, events, and individuals, routing it to nearby NGOs and people in need. Built with 9 tables from public datasets (NFHS-5, FAO, FCI, Kaggle) featuring stored procedures and triggers for automation.",
     tech: ["PostgreSQL", "PL/SQL", "Python", "Data Engineering"],
@@ -42,6 +86,7 @@ const projects = [
     githubLink: "https://github.com/nagajaideep/food-wastage-management",
   },
   {
+    id: "routeiq",
     title: "RouteIQ",
     description: "NLP-based query routing engine that reads incoming customer messages and routes them to the right department instantly.",
     tech: ["FastAPI", "DistilBERT", "Python", "NLP"],
@@ -51,6 +96,7 @@ const projects = [
     githubLink: "https://github.com/nagajaideep/NLP-BASED-QUERY-ROUTING-ENGINE",
   },
   {
+    id: "voice",
     title: "Restaurant Booking Voice Agent",
     description: "Voice-driven reservation demo that lets users complete table bookings through natural speech interactions.",
     tech: ["React", "Web Speech API", "NLP", "Flask"],
@@ -60,6 +106,7 @@ const projects = [
     githubLink: "https://github.com/nagajaideep/restaurant-booking-voice-agent",
   },
   {
+    id: "support",
     title: "AI-Powered Customer Support Agent",
     description: "Multi-agent LLM routing system for intelligent customer support. Routes queries to specialized agents for faster resolution.",
     tech: ["Python", "LangChain", "FastAPI", "GPT-4"],
@@ -69,6 +116,7 @@ const projects = [
     githubLink: "https://github.com/nagajaideep/AI-powered-customer-support",
   },
   {
+    id: "recipe",
     title: "Multilingual Recipe Translation System",
     description: "AI-powered recipe translation platform supporting 20+ languages with cultural context preservation.",
     tech: ["Python", "Transformers", "React", "Node.js"],
@@ -78,6 +126,7 @@ const projects = [
     githubLink: "#",
   },
   {
+    id: "milk10k",
     title: "MILK10k Skin Lesion Classifier",
     description: "Multimodal skin cancer detection combining dermoscopic images + clinical metadata with attention fusion.",
     tech: ["Python", "ResNet", "EfficientNet", "Grad-CAM"],
@@ -87,6 +136,7 @@ const projects = [
     githubLink: "#",
   },
   {
+    id: "kitchen",
     title: "Kitchen Talk Recorder",
     description: "Smart kitchen assistant that records and organizes cooking conversations, recipes, and tips using voice AI.",
     tech: ["React", "Node.js", "Whisper AI", "MongoDB"],
@@ -96,6 +146,7 @@ const projects = [
     githubLink: "https://github.com/nagajaideep/kitchen-talk-recorder",
   },
   {
+    id: "gesture",
     title: "Gesture Presentation System",
     description: "Hand gesture-based slide control system using computer vision. Won 3rd place in hackathon.",
     tech: ["Python", "OpenCV", "MediaPipe", "Flask"],
@@ -105,6 +156,7 @@ const projects = [
     githubLink: "#",
   },
   {
+    id: "churn",
     title: "Customer Churn Prediction",
     description: "ML pipeline for predicting customer churn using ensemble methods and feature engineering on telecom data.",
     tech: ["Python", "Scikit-learn", "XGBoost", "Pandas"],
@@ -115,12 +167,21 @@ const projects = [
   },
 ];
 
-const featuredProjectCount = 3;
+const ORDER: Record<Profile, string[]> = {
+  swe: ["opspilot", "makos", "settlewatch", "auditlens", "shiftcv", "crm", "routeiq", "support", "voice", "foodwaste", "recipe", "kitchen", "milk10k", "gesture", "churn"],
+  research: ["opspilot", "makos", "auditlens", "milk10k", "routeiq", "shiftcv", "settlewatch", "support", "crm", "voice", "foodwaste", "recipe", "kitchen", "gesture", "churn"],
+};
+
+const featuredProjectCount = 6;
 const hasLink = (url: string) => url && url !== "#";
 
 const ProjectsSection = () => {
   const [showAll, setShowAll] = useState(false);
-  const visibleProjects = showAll ? projects : projects.slice(0, featuredProjectCount);
+  const { profile } = useProfile();
+  const ordered = ORDER[profile ?? "swe"]
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is (typeof projects)[number] => Boolean(p));
+  const visibleProjects = showAll ? ordered : ordered.slice(0, featuredProjectCount);
 
   return (
     <section id="projects" className="py-24 px-6">
@@ -131,7 +192,7 @@ const ProjectsSection = () => {
           viewport={{ once: true }}
           className="section-heading"
         >
-          <span className="text-primary font-mono text-xl mr-2">05.</span>
+          <span className="text-primary font-mono text-xl mr-2"><SectionNum id="projects" /></span>
           Projects
         </motion.h2>
         <div className="section-subheading" />
@@ -197,7 +258,7 @@ const ProjectsSection = () => {
             className="outline-button text-sm py-2.5 px-5"
           >
             {showAll ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-            {showAll ? "Show fewer projects" : `Show ${projects.length - featuredProjectCount} more projects`}
+            {showAll ? "Show fewer projects" : `Show ${ordered.length - featuredProjectCount} more projects`}
           </button>
         </div>
       </div>

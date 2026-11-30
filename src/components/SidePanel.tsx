@@ -1,8 +1,10 @@
+import { RESUME, useProfile } from "@/lib/profile";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Briefcase, FileText, MapPin, Sparkles, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const SidePanel = () => {
+  const { profile } = useProfile();
   const [isClosed, setIsClosed] = useState(false);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
 
@@ -48,7 +50,7 @@ const SidePanel = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
               </span>
-              <span className="font-heading font-bold text-sm text-foreground tracking-wide uppercase">Open to Research</span>
+              <span className="font-heading font-bold text-sm text-foreground tracking-wide uppercase">{profile === "swe" ? "Open to SWE Roles" : "Open to Research"}</span>
             </div>
 
             <div className="space-y-4 text-sm">
@@ -58,7 +60,11 @@ const SidePanel = () => {
                   <span>Target Roles</span>
                 </div>
                 <p className="text-muted-foreground ml-5 leading-relaxed">
-                  AI Safety & LLM Eval Research <br/> Research Collaborations <br/> AI Engineering
+                  {profile === "swe" ? (
+                    <>Software Engineer (Full-stack / Backend) <br/> AI Engineer <br/> Internships, Jan – Jul 2027</>
+                  ) : (
+                    <>AI Safety & LLM Eval Research <br/> Research Collaborations <br/> AI Engineering</>
+                  )}
                 </p>
               </div>
 
@@ -78,14 +84,18 @@ const SidePanel = () => {
                   <span>Current Focus</span>
                 </div>
                 <p className="text-muted-foreground ml-5 leading-relaxed">
-                  LLM Evaluation & Robustness <br/> Multi-Agent LLM Systems <br/> Machine Unlearning
+                  {profile === "swe" ? (
+                    <>Guarded LLM agents (OpsPilot) <br/> Multi-agent systems (MAKOS) <br/> Java, Spring Boot, React</>
+                  ) : (
+                    <>LLM Evaluation & Robustness <br/> Multi-Agent LLM Systems <br/> Machine Unlearning</>
+                  )}
                 </p>
               </div>
             </div>
 
             <div className="mt-6 space-y-3">
               <a
-                href="/resume.pdf"
+                href={RESUME[profile ?? "research"]}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-primary text-primary-foreground font-semibold hover:shadow-[0_0_15px_hsl(166_100%_70%/0.3)] transition-all duration-300 text-sm"

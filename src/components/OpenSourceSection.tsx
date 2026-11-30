@@ -1,7 +1,18 @@
 import { motion } from "framer-motion";
+import { SectionNum } from "@/lib/profile";
 import { GitPullRequest, Github, Star, ExternalLink } from "lucide-react";
 
 const contributions = [
+  {
+    repo: "data-umbrella",
+    contribution: "Netlify deploy previews (PR #12)",
+    description: "Added Netlify deploy previews, SPA redirects and a prebuild automation step to CI so reviewers can check UI changes before merge.",
+  },
+  {
+    repo: "data-umbrella",
+    contribution: "Fixed preview builds (PR #21)",
+    description: "Resolved a missing dependency and made the Vite base path environment-aware, keeping GitHub Pages deployments working.",
+  },
   {
     repo: "data-umbrella",
     contribution: "Date filtering feature",
@@ -26,7 +37,7 @@ const OpenSourceSection = () => (
         viewport={{ once: true }}
         className="section-heading"
       >
-        <span className="text-primary font-mono text-xl mr-2">10.</span>
+        <span className="text-primary font-mono text-xl mr-2"><SectionNum id="opensource" /></span>
         Open Source
       </motion.h2>
       <div className="section-subheading" />

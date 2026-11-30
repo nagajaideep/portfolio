@@ -1,18 +1,33 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { ArrowLeftRight } from "lucide-react";
+import { RESUME, useProfile, type Profile } from "@/lib/profile";
 
-const links = [
-  { label: "About", href: "#about", num: "01" },
-  { label: "Experience", href: "#experience", num: "02" },
-  { label: "Skills", href: "#skills", num: "03" },
-  { label: "SaaS", href: "#saas", num: "04" },
-  { label: "Projects", href: "#projects", num: "05" },
-  { label: "Research", href: "#research", num: "06" },
-  { label: "Open Source", href: "#opensource", num: "10" },
-  { label: "Contact", href: "#contact", num: "11" },
-];
+const LINKS: Record<Profile, { label: string; href: string }[]> = {
+  research: [
+    { label: "About", href: "#about" },
+    { label: "Research", href: "#research" },
+    { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
+    { label: "Projects", href: "#projects" },
+    { label: "Contact", href: "#contact" },
+  ],
+  swe: [
+    { label: "Experience", href: "#experience" },
+    { label: "Projects", href: "#projects" },
+    { label: "SaaS", href: "#saas" },
+    { label: "Skills", href: "#skills" },
+    { label: "Open Source", href: "#opensource" },
+    { label: "Contact", href: "#contact" },
+  ],
+};
 
 const Navbar = () => {
+  const { profile, setProfile } = useProfile();
+  const current: Profile = profile ?? "research";
+  const links = LINKS[current];
+  const other: Profile = current === "research" ? "swe" : "research";
+  const otherLabel = other === "research" ? "Research profile" : "SWE / AI profile";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -32,7 +47,15 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="font-heading font-bold text-xl text-primary">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            setProfile(null);
+          }}
+          title="Back to profile choice"
+          className="font-heading font-bold text-xl text-primary"
+        >
           NJ<span className="text-foreground">.</span>
         </a>
 
@@ -50,7 +73,16 @@ const Navbar = () => {
               {l.label}
             </motion.a>
           ))}
-          <a href="/resume.pdf" className="outline-button text-xs py-2 px-4">
+          <button
+            type="button"
+            onClick={() => setProfile(other)}
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
+            title={`Switch to ${otherLabel}`}
+          >
+            <ArrowLeftRight size={14} />
+            {otherLabel}
+          </button>
+          <a href={RESUME[current]} target="_blank" rel="noopener noreferrer" className="outline-button text-xs py-2 px-4">
             Resume
           </a>
         </div>
@@ -88,6 +120,20 @@ const Navbar = () => {
               {l.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              setProfile(other);
+            }}
+            className="flex items-center gap-2 py-3 font-mono text-sm text-primary"
+          >
+            <ArrowLeftRight size={14} />
+            Switch to {otherLabel}
+          </button>
+          <a href={RESUME[current]} target="_blank" rel="noopener noreferrer" className="block py-3 nav-link">
+            Resume
+          </a>
         </motion.div>
       )}
     </motion.nav>

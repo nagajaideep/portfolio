@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { SectionNum } from "@/lib/profile";
 import { Code2, ExternalLink, Trophy } from "lucide-react";
 
 const focusAreas = ["Graphs", "Dynamic Programming", "Greedy", "System Design"];
@@ -17,7 +18,7 @@ const DSASection = () => (
         viewport={{ once: true }}
         className="section-heading"
       >
-        <span className="text-primary font-mono text-xl mr-2">07.</span>
+        <span className="text-primary font-mono text-xl mr-2"><SectionNum id="dsa" /></span>
         Data Structures & Algorithms
       </motion.h2>
       <div className="section-subheading" />

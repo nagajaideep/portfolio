@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { SectionNum } from "@/lib/profile";
 import { Trophy, Award, Medal, Code } from "lucide-react";
 
 const achievements = [
@@ -16,7 +17,7 @@ const achievements = [
 ];
 
 const AchievementsSection = () => (
-  <section className="py-24 px-6">
+  <section id="achievements" className="py-24 px-6">
     <div className="max-w-4xl mx-auto">
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
@@ -24,7 +25,7 @@ const AchievementsSection = () => (
         viewport={{ once: true }}
         className="section-heading"
       >
-        <span className="text-primary font-mono text-xl mr-2">08.</span>
+        <span className="text-primary font-mono text-xl mr-2"><SectionNum id="achievements" /></span>
         Achievements
       </motion.h2>
       <div className="section-subheading" />

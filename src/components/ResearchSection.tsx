@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { SectionNum } from "@/lib/profile";
 import { FileText, ExternalLink } from "lucide-react";
 
 type ResearchStatus = "Published" | "Accepted" | "Under Peer Review" | "In Progress" | "Under Manuscript Preparation" | "Completed";
@@ -80,7 +81,7 @@ const ResearchSection = () => (
         viewport={{ once: true }}
         className="section-heading"
       >
-        <span className="text-primary font-mono text-xl mr-2">06.</span>
+        <span className="text-primary font-mono text-xl mr-2"><SectionNum id="research" /></span>
         Research
       </motion.h2>
       <div className="section-subheading" />

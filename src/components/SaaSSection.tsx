@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { SectionNum } from "@/lib/profile";
 import { ExternalLink, Github, MonitorPlay, Layers, Cpu, Code2 } from "lucide-react";
 
 const SaaSSection = () => (
@@ -11,7 +12,7 @@ const SaaSSection = () => (
         viewport={{ once: true }}
         className="section-heading"
       >
-        <span className="text-primary font-mono text-xl mr-2">04.</span>
+        <span className="text-primary font-mono text-xl mr-2"><SectionNum id="saas" /></span>
         SaaS Platform
       </motion.h2>
       <div className="section-subheading" />

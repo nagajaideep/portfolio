@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
+import { SectionNum, useProfile, type Profile } from "@/lib/profile";
 import { Briefcase, FlaskConical, Code2, ExternalLink } from "lucide-react";
 
 const experiences = [
   {
+    id: "fellow",
     icon: FlaskConical,
     title: "Undergraduate Research Fellow - Multi-Agent Systems & LLM Evaluation",
     company: "MGIT, Hyderabad",
@@ -18,25 +20,39 @@ const experiences = [
     ],
   },
   {
+    id: "anshap",
     icon: Briefcase,
-    title: "Software Engineer Intern",
-    company: "Anshap",
+    title: "Full Stack Developer Intern",
+    company: "Anshap, Hyderabad",
     period: "Apr 2026 - Jun 2026",
     points: [
-      "Integrated and evaluated multiple LLMs for a mental health platform, improving AI conversation quality, personalization, and response relevance by 75%",
-      "Built a notification and user re-engagement pipeline using event-driven workflows, scheduled reminders, and personalized alerts, increasing retention and daily engagement by 40%",
-      "Developing an in-house meeting and calling platform using LiveKit, reducing communication latency by 60%",
+      "Built and shipped production features across the data model, backend services, REST APIs and React UI of a web platform serving 3,000+ active users",
+      "Integrated LLM APIs into user-facing features and evaluated providers through A/B experiments, improving response quality by 75%",
+      "Designed an event-driven backend service for notifications and scheduled re-engagement, increasing daily active-user retention by 40%",
+      "Integrated LiveKit APIs into an in-house real-time calling platform, achieving sub-100ms audio latency and cutting third-party infrastructure costs by 60%",
     ],
   },
   {
+    id: "osl",
     icon: Code2,
     title: "Software Engineering Intern (Open Source)",
-    company: "Open Sciences Lab",
+    company: "Open Sciences Lab (Remote, USA)",
     period: "May 2025 - Aug 2025",
     points: [
-      "Implemented a transpiler from ASTx to Python's built-in AST module for open-source cross-language transpilation",
+      "Implemented ASTx-to-Python code generation using object-oriented visitor patterns across 3 node categories, shipped through maintainer-reviewed pull requests",
       "Resolved 27+ critical transpiler bugs and refactored handlers into 10 unified modules, improving transpilation performance by 70%",
       "Automated GitHub Actions CI/CD with 100% unit test coverage across Python 3.9-3.13 and reduced contributor onboarding time by 30%",
+    ],
+  },
+  {
+    id: "dataumbrella",
+    icon: Code2,
+    title: "Open Source Contributor",
+    company: "Data Umbrella (Remote)",
+    period: "Mar 2026",
+    points: [
+      "Added Netlify deploy previews, SPA redirects and a prebuild automation step to CI so reviewers can check UI changes visually before merge (merged PR #12)",
+      "Fixed failing preview builds by resolving a missing dependency and making the Vite base path environment-aware, keeping GitHub Pages deployments working (merged PR #21)",
     ],
     links: [
       { name: "View Certificate", url: "/certificates/osl certificate.pdf" },
@@ -44,6 +60,7 @@ const experiences = [
     ],
   },
   {
+    id: "viswam",
     icon: Briefcase,
     title: "Tech Lead Intern - AI",
     company: "Viswam.AI",
@@ -55,6 +72,7 @@ const experiences = [
     ],
   },
   {
+    id: "iitr",
     icon: FlaskConical,
     title: "Research Intern - Machine Learning",
     company: "IIT Roorkee (CoDA Lab)",
@@ -71,7 +89,18 @@ const experiences = [
   },
 ];
 
-const ExperienceSection = () => (
+const ORDER: Record<Profile, string[]> = {
+  research: ["fellow", "iitr", "anshap", "osl", "viswam", "dataumbrella"],
+  swe: ["anshap", "osl", "dataumbrella", "fellow", "viswam", "iitr"],
+};
+
+const ExperienceSection = () => {
+  const { profile } = useProfile();
+  const ordered = ORDER[profile ?? "research"]
+    .map((id) => experiences.find((e) => e.id === id))
+    .filter((e): e is (typeof experiences)[number] => Boolean(e));
+
+  return (
   <section id="experience" className="py-24 px-6">
     <div className="max-w-4xl mx-auto">
       <motion.h2
@@ -80,13 +109,13 @@ const ExperienceSection = () => (
         viewport={{ once: true }}
         className="section-heading"
       >
-        <span className="text-primary font-mono text-xl mr-2">02.</span>
+        <span className="text-primary font-mono text-xl mr-2"><SectionNum id="experience" /></span>
         Experience
       </motion.h2>
       <div className="section-subheading" />
 
       <div className="relative border-l-2 border-primary/30 md:ml-[200px] ml-4 space-y-10">
-        {experiences.map((exp, i) => (
+        {ordered.map((exp, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, x: -30 }}
@@ -149,6 +178,7 @@ const ExperienceSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default ExperienceSection;
