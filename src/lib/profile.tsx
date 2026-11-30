@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 
 export type Profile = "research" | "swe";
 
@@ -9,9 +9,6 @@ type ProfileContextValue = {
   num: (sectionId: string) => string;
 };
 
-const STORAGE_KEY = "nj-profile";
-
-/** Section order for each profile. Ids match the section components below. */
 export const SECTION_ORDER: Record<Profile, string[]> = {
   research: ["research", "experience", "education", "skills", "projects", "achievements", "certifications", "contact"],
   swe: ["experience", "projects", "saas", "skills", "opensource", "dsa", "education", "achievements", "certifications", "contact"],
@@ -22,51 +19,19 @@ export const RESUME: Record<Profile, string> = {
   swe: "/resume_swe.pdf",
 };
 
-const isProfile = (v: unknown): v is Profile => v === "research" || v === "swe";
-
-const readInitial = (): Profile | null => {
-  if (typeof window === "undefined") return null;
-  const fromUrl = new URLSearchParams(window.location.search).get("profile");
-  if (isProfile(fromUrl)) return fromUrl;
-  try {
-    const stored = window.sessionStorage.getItem(STORAGE_KEY);
-    if (isProfile(stored)) return stored;
-  } catch {
-    /* storage unavailable */
-  }
-  return null;
-};
-
 const ProfileContext = createContext<ProfileContextValue | null>(null);
 
+// The choice is deliberately not saved: every page load or refresh starts at the profile chooser.
 export const ProfileProvider = ({ children }: { children: ReactNode }) => {
-  const [profile, setProfileState] = useState<Profile | null>(readInitial);
+  const [profile, setProfileState] = useState<Profile | null>(null);
 
   const setProfile = useCallback((p: Profile | null) => {
     setProfileState(p);
-    try {
-      if (p) window.sessionStorage.setItem(STORAGE_KEY, p);
-      else window.sessionStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* storage unavailable */
+    if (window.location.hash || window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
     }
-    const url = new URL(window.location.href);
-    if (p) url.searchParams.set("profile", p);
-    else url.searchParams.delete("profile");
-    url.hash = "";
-    window.history.replaceState(null, "", url.toString());
     window.scrollTo({ top: 0 });
   }, []);
-
-  // Keep the URL shareable: ?profile=research or ?profile=swe opens that view directly.
-  useEffect(() => {
-    if (!profile) return;
-    const url = new URL(window.location.href);
-    if (url.searchParams.get("profile") !== profile) {
-      url.searchParams.set("profile", profile);
-      window.history.replaceState(null, "", url.toString());
-    }
-  }, [profile]);
 
   const num = useCallback(
     (sectionId: string) => {

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, FlaskConical, Code2 } from "lucide-react";
 import { useProfile, type Profile } from "@/lib/profile";
+import VisitorCount from "./VisitorCount";
 
 const options: {
   id: Profile;
@@ -33,6 +34,9 @@ const ProfileGate = () => {
 
   return (
     <section className="relative z-10 min-h-screen flex items-center justify-center px-6 py-16">
+      <div className="absolute top-5 right-6">
+        <VisitorCount />
+      </div>
       <div className="max-w-4xl w-full mx-auto">
         <motion.p
           initial={{ opacity: 0, y: 20 }}

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeftRight } from "lucide-react";
 import { RESUME, useProfile, type Profile } from "@/lib/profile";
+import VisitorCount from "./VisitorCount";
 
 const LINKS: Record<Profile, { label: string; href: string }[]> = {
   research: [
@@ -47,6 +48,7 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-3">
         <a
           href="/"
           onClick={(e) => {
@@ -58,6 +60,8 @@ const Navbar = () => {
         >
           NJ<span className="text-foreground">.</span>
         </a>
+          <VisitorCount />
+        </div>
 
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-8">
